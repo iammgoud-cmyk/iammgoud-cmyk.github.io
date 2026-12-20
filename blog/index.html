@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Blog — Maneesh Kumar Are</title>
+<meta name="description" content="QA Automation Engineer | Playwright (Python) | Selenium (C#) | API Testing (Postman, Swagger) | SQL | Pega | US Healthcare | AI-Assisted QA">
+<link rel="stylesheet" href="../portfolio.css">
+</head>
+<body id="top">
+<header>
+  <div class="wrap bar">
+    <a href="../" class="logo" aria-label="Maneesh Kumar Are, home">MK</a>
+    <nav aria-label="Portfolio">
+      <a href="../">Home</a><a href="../about/">About</a><a href="./" aria-current="page">Blog</a>
+    </nav>
+    <div class="tools">
+      <a class="resume" href="../Maneesh_Kumar_Are_Resume.pdf?v=a39c3fa4547c" target="_blank" rel="noopener">Resume ↗</a>
+      <button id="theme" type="button" aria-label="Switch to light mode">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <g class="sun"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 1v2.5M12 20.5V23M1 12h2.5M20.5 12H23M4.2 4.2 6 6m12 12 1.8 1.8M4.2 19.8 6 18M18 6l1.8-1.8"/></g>
+          <g class="moon"><path d="M10 2.5A9.6 9.6 0 1 0 21.5 14 9 9 0 0 1 10 2.5Z" fill="currentColor"/><path d="M17 3v5m-2.5-2.5h5M21 9v2m-1-1h2"/></g>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+    <div class="hero">
+      <a class="label" href="../">← Back to portfolio</a>
+      <h1>QA Notes</h1>
+      <p>Short articles by Maneesh Kumar Are on browser automation, healthcare testing and data validation.</p>
+    </div>
+    <details class="post" id="playwright-save">
+      <summary><small>Playwright</small>What should a test check after clicking Save?</summary>
+      <article>
+        <p>A green “Saved” message proves the interface showed a message. It doesn’t prove the next person who opens the case will see the change.</p>
+        <p>Take a sample case where a reviewer changes the priority from Normal to High. Start by checking the original value. Then use <code>page.get_by_role("button", name="Save").click()</code> and wait for the confirmation using a Playwright assertion rather than a fixed delay.</p>
+        <p>Reopen the same case by ID in a fresh browser context signed in as a reviewer. Check the value with <code>expect(page.get_by_label("Priority")).to_have_value("high")</code> if the form uses a select with that option value. This catches a change that only survived in the first tab’s memory.</p>
+        <a href="#playwright-save">Link to this post ↗</a>
+      </article>
+    </details>
+    <details class="post" id="eligibility-dates">
+      <summary><small>Healthcare QA</small>Three dates that can expose an eligibility bug</summary>
+      <article>
+        <p>Suppose a fictional plan covers a member through June 30, inclusive. A test using June 15 will pass whether the system treats the end date as inclusive or exclusive.</p>
+        <p>With all other conditions held constant, check June 29, June 30 and July 1. The expected results are eligible, eligible and not eligible. A failure only on June 30 points to a boundary worth investigating.</p>
+        <p>Before reporting a defect, confirm whether the API returns the last covered day or the first uncovered day. June 30 in the UI and July 1 in a service response can describe the same rule. Use synthetic records for this exercise.</p>
+        <a href="#eligibility-dates">Link to this post ↗</a>
+      </article>
+    </details>
+    <details class="post" id="api-sql">
+      <summary><small>API &amp; SQL</small>When an API accepts a request but the record is missing</summary>
+      <article>
+        <p>Imagine submitting a letter for generation in a test environment. The API returns <code>202 Accepted</code>, but a database query finds no letter. Is that a defect? Not necessarily. The service can acknowledge a request before processing it.</p>
+        <p>Capture the request ID in Postman. If the service provides a status endpoint, check it at the documented interval up to the agreed processing deadline. A failed job and a job still waiting in a queue need different investigations.</p>
+        <p>Once the job reports completion, check the expected record using its request ID rather than selecting the newest row. In a shared test environment, that newest row might belong to another test. For a one-letter request, verify both the content and that only one letter was created.</p>
+        <a href="#api-sql">Link to this post ↗</a>
+      </article>
+    </details>
+</main>
+<script src="../portfolio.js"></script>
+</body>
+</html>
